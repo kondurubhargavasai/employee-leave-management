@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h3 class="text-center mb-4">Manager Dashboard</h3>
+
+    {% for leave in leaves %}
+    <div class="card mb-3 shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title">Leave Request - Employee ID: {{ leave.employee_id }}</h5>
+            <p class="card-text">
+                <strong>From:</strong> {{ leave.start_date }} <br>
+                <strong>To:</strong> {{ leave.end_date }} <br>
+                <strong>Reason:</strong> {{ leave.reason }} <br>
+                <strong>Status:</strong> 
+                <span class="{% if leave.status == 'Approved' %}text-success{% elif leave.status == 'Rejected' %}text-danger{% else %}text-warning{% endif %}">
+                    {{ leave.status }}
+                </span>
+            </p>
+
+            {% if leave.status == 'Pending' %}
+                <a href="{{ url_for('main.approve_leave', leave_id=leave.id) }}" class="btn btn-success btn-sm">Approve</a>
+                <a href="{{ url_for('main.reject_leave', leave_id=leave.id) }}" class="btn btn-danger btn-sm">Reject</a>
+            {% else %}
+                <span class="text-muted">No action required</span>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+
+    <div class="text-center mt-4">
+        <a href="{{ url_for('main.download_csv') }}" class="btn btn-outline-primary me-2">Download CSV</a>
+        <a href="{{ url_for('main.download_pdf') }}" class="btn btn-outline-danger">Download PDF</a>
+    </div>
+</div>
+{% endblock %}

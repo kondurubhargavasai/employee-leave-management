@@ -1,0 +1,59 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h3>Welcome, {{ current_user.username }}</h3>
+
+    <h5 class="mt-4">Apply for Leave</h5>
+    <form method="POST" novalidate>
+        {{ form.hidden_tag() }}
+
+        {% for field in form %}
+            {% for error in field.errors %}
+                <div class="alert alert-danger">{{ error }}</div>
+            {% endfor %}
+        {% endfor %}
+
+        <div class="row">
+            <div class="col">
+                {{ form.start_date.label() }}
+                {{ form.start_date(class="form-control") }}
+            </div>
+            <div class="col">
+                {{ form.end_date.label() }}
+                {{ form.end_date(class="form-control") }}
+            </div>
+        </div>
+
+        <div class="mb-3 mt-3">
+            {{ form.reason.label() }}
+            {{ form.reason(class="form-control") }}
+        </div>
+
+        {{ form.submit(class="btn btn-success") }}
+    </form>
+
+    <h5 class="mt-5">Your Leave Requests</h5>
+    <table class="table table-bordered mt-2">
+        <thead>
+            <tr>
+                <th>From</th>
+                <th>To</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th>Submitted At</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for leave in leaves %}
+            <tr>
+                <td>{{ leave.start_date }}</td>
+                <td>{{ leave.end_date }}</td>
+                <td>{{ leave.reason }}</td>
+                <td>{{ leave.status }}</td>
+                <td>{{ leave.submitted_at.strftime('%Y-%m-%d') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
